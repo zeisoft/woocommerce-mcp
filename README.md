@@ -67,7 +67,9 @@ https:// and the host, nothing after it. If the store answers at www.yourstore.c
 
 **6. Add HeyMetra to the assistant you use**
 
-Claude, ChatGPT, Cursor or Codex. You paste one address and sign in once, and your store answers in that assistant once it connects.
+Claude, ChatGPT, Grok, Perplexity, Claude Code, Codex, Cursor or Antigravity. You paste one address and sign in once, and your store answers in that assistant once it connects.
+
+The same steps are on the docs page: [WooCommerce setup guide](https://heymetra.com/docs/woocommerce/).
 
 ## Then add HeyMetra to your assistant
 
@@ -92,17 +94,17 @@ npx add-mcp https://mcp.heymetra.com/mcp
 
 Paste the address above into Settings → Customize → Connectors → Add custom connector.
 
-_On Team and Enterprise plans only an owner can add it, under Organization settings._
+_On Team and Enterprise plans, an owner adds the connector for the whole organization under Organization settings → Connectors, and each member then connects to it._
 
 Full walkthrough: [heymetra.com/mcp/claude/](https://heymetra.com/mcp/claude/)
 </details>
 
 <details>
-<summary><b>ChatGPT</b> — Settings → Security and login → Developer mode, then chatgpt.com/plugins</summary>
+<summary><b>ChatGPT</b> — chatgpt.com/plugins → + → Add custom MCP server</summary>
 
-Paste the address above into Settings → Security and login → Developer mode, then chatgpt.com/plugins.
+Paste the address above into chatgpt.com/plugins → + → Add custom MCP server.
 
-_The address has to end in /mcp here._
+_Add it on chatgpt.com in a browser, because the mobile app cannot add one. Every ChatGPT plan can, Free included. In a Business, Enterprise or Edu workspace, an admin or owner decides whether members can add custom MCP servers. ChatGPT needs the full address, including /mcp at the end._
 
 Full walkthrough: [heymetra.com/mcp/chatgpt/](https://heymetra.com/mcp/chatgpt/)
 </details>
@@ -112,7 +114,7 @@ Full walkthrough: [heymetra.com/mcp/chatgpt/](https://heymetra.com/mcp/chatgpt/)
 
 Paste the address above into grok.com/connectors → New Connector → Custom.
 
-_XAI calls this “bring your own MCP”._
+_On Grok Business and Enterprise, a team admin has to provision the connector in xAI's cloud console before members can use it._
 
 Full walkthrough: [heymetra.com/mcp/grok/](https://heymetra.com/mcp/grok/)
 </details>
@@ -122,7 +124,7 @@ Full walkthrough: [heymetra.com/mcp/grok/](https://heymetra.com/mcp/grok/)
 
 Paste the address above into Plugins → Add custom → Connector → Add MCP connector → Remote.
 
-_In an organization, an admin has to allow members to add custom connectors first._
+_In an organization, members can add a custom connector only after an admin turns on Allow members to add custom connectors, which is off by default._
 
 Full walkthrough: [heymetra.com/mcp/perplexity/](https://heymetra.com/mcp/perplexity/)
 </details>
@@ -134,7 +136,7 @@ Full walkthrough: [heymetra.com/mcp/perplexity/](https://heymetra.com/mcp/perple
 claude mcp add --transport http heymetra https://mcp.heymetra.com/mcp
 ```
 
-_Or a .mcp.json in the project root; /mcp inside a session shows what connected._
+_You can also add the server to a .mcp.json file at the project root. Run /mcp in a session to sign in and to check that it connected._
 
 Full walkthrough: [heymetra.com/mcp/claude-code/](https://heymetra.com/mcp/claude-code/)
 </details>
@@ -147,7 +149,7 @@ Full walkthrough: [heymetra.com/mcp/claude-code/](https://heymetra.com/mcp/claud
 url = "https://mcp.heymetra.com/mcp"
 ```
 
-_Under an [mcp_servers.<name>] section, then codex mcp login._
+_Codex reads the server from an [mcp_servers.<name>] section in config.toml, and you sign in with codex mcp login <name>._
 
 Full walkthrough: [heymetra.com/mcp/codex/](https://heymetra.com/mcp/codex/)
 </details>
@@ -163,7 +165,7 @@ Full walkthrough: [heymetra.com/mcp/codex/](https://heymetra.com/mcp/codex/)
 }
 ```
 
-_Leave the static OAuth fields empty; HeyMetra does not need them._
+_Cursor signs in to HeyMetra without a client ID or secret, so the server entry needs no auth block._
 
 Full walkthrough: [heymetra.com/mcp/cursor/](https://heymetra.com/mcp/cursor/)
 </details>
@@ -179,7 +181,7 @@ Full walkthrough: [heymetra.com/mcp/cursor/](https://heymetra.com/mcp/cursor/)
 }
 ```
 
-_The key is serverUrl, not url, unlike every other JSON client._
+_Antigravity's documented key for the address is serverUrl, though it also accepts url._
 
 Full walkthrough: [heymetra.com/mcp/antigravity/](https://heymetra.com/mcp/antigravity/)
 </details>
@@ -192,7 +194,7 @@ Permissions are switched on per connection, and one you leave off is a tool your
 
 | Permission | What it covers | Changes anything? |
 |---|---|---|
-| **Full account access** | Lets your assistant read anything in this account to answer your questions. The figures are the provider's own, not ones HeyMetra has checked. It can also propose changes: none is applied until you approve it, and HeyMetra cannot undo one afterwards — WooCommerce's sales report reads the older order tables, so a store on the newer storage (HPOS) with compatibility mode off reports nothing sold however much it sold. Measured on a live store with 297 orders in it, every figure in that report came back zero. Your assistant checks it against the orders and adds them up rather than repeat the zero, and says when it has, because that arithmetic is its own rather than the store's.. | Yes — every change waits for your approval |
+| **Full account access** | Lets your assistant read anything in this account to answer your questions. The figures are the provider's own, not ones HeyMetra has checked. It can also propose changes: none is applied until you approve it, and HeyMetra cannot undo one afterwards — WooCommerce's sales report reads the older order tables, so a store on the newer storage (HPOS) with compatibility mode off reports nothing sold however much it sold. Measured on a live store with 297 orders in it, every figure in that report came back zero. Your assistant checks it against the orders and adds them up rather than repeat the zero, and says when it has, because that arithmetic is its own rather than the store's. | Yes — every change waits for your approval |
 
 <details>
 <summary>What each permission lets an assistant do, in full</summary>
@@ -275,13 +277,13 @@ WooCommerce is the open-source store that runs on your own WordPress site: produ
 
 The reason to read WooCommerce through HeyMetra rather than through a server that only knows WooCommerce is everything else it can answer in the same breath:
 
-**Ads** — [Google Ads](https://github.com/zeisoft/google-ads-mcp) · [Meta](https://heymetra.com/connectors/meta-ads/)
+**Ads** — [Google Ads](https://github.com/zeisoft/google-ads-mcp)
 
 **Analytics** — [Google Analytics 4](https://github.com/zeisoft/google-analytics-4-mcp) · [Google Search Console](https://github.com/zeisoft/google-search-console-mcp) · [PostHog](https://github.com/zeisoft/posthog-mcp)
 
-**Ecommerce** — [Shopify](https://heymetra.com/connectors/shopify/) · [Trendyol](https://github.com/zeisoft/trendyol-mcp) · [Hepsiburada](https://heymetra.com/connectors/hepsiburada/) · [n11](https://github.com/zeisoft/n11-mcp) · [Çiçeksepeti](https://github.com/zeisoft/ciceksepeti-mcp) · [Amazon Seller Central](https://github.com/zeisoft/amazon-seller-central-mcp) · [ikas](https://github.com/zeisoft/ikas-mcp) · **WooCommerce**
+**Ecommerce** — [Trendyol](https://github.com/zeisoft/trendyol-mcp) · [n11](https://github.com/zeisoft/n11-mcp) · [Çiçeksepeti](https://github.com/zeisoft/ciceksepeti-mcp) · [Amazon Seller Central](https://github.com/zeisoft/amazon-seller-central-mcp) · [ikas](https://github.com/zeisoft/ikas-mcp) · **WooCommerce**
 
-**Revenue & CRM** — [Stripe](https://github.com/zeisoft/stripe-mcp) · [HubSpot](https://heymetra.com/connectors/hubspot/) · [Zoho CRM](https://github.com/zeisoft/zoho-crm-mcp) · [Zoho SalesIQ](https://github.com/zeisoft/zoho-salesiq-mcp) · [Zoho Marketing Automation](https://github.com/zeisoft/zoho-marketing-automation-mcp)
+**Revenue & CRM** — [Stripe](https://github.com/zeisoft/stripe-mcp) · [Zoho CRM](https://github.com/zeisoft/zoho-crm-mcp) · [Zoho SalesIQ](https://github.com/zeisoft/zoho-salesiq-mcp) · [Zoho Marketing Automation](https://github.com/zeisoft/zoho-marketing-automation-mcp)
 
 **Mobile** — [AppsFlyer](https://github.com/zeisoft/appsflyer-mcp) · [RevenueCat](https://github.com/zeisoft/revenuecat-mcp) · [Adapty](https://github.com/zeisoft/adapty-mcp) · [App Store Connect](https://github.com/zeisoft/app-store-connect-mcp)
 
@@ -294,6 +296,7 @@ The full catalogue is at [heymetra.com/connectors/](https://heymetra.com/connect
 ## Links
 
 - [WooCommerce connector page](https://heymetra.com/connectors/woocommerce/)
+- [WooCommerce setup guide](https://heymetra.com/docs/woocommerce/)
 - [HeyMetra](https://heymetra.com/) — what the product is
 - [Setup for every assistant](https://heymetra.com/mcp/)
 - [Security and limits](https://heymetra.com/security/)
